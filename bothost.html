@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotHost - Deploy Your Bots Instantly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --border-color: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Landing Page */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 4rem auto;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-value.success {
+            color: var(--success);
+        }
+
+        .stat-value.warning {
+            color: var(--warning);
+        }
+
+        /* Bots Grid */
+        .bots-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .bot-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .bot-card:hover {
+            border-color: var(--accent);
+        }
+
+        .bot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .bot-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bot-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .bot-status.running {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .bot-status.stopped {
+            background: rgba(107, 114, 128, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .bot-status.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .bot-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-bars {
+            margin: 1rem 0;
+        }
+
+        .resource-bar {
+            margin-bottom: 1rem;
+        }
+
+        .resource-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-secondary);
+        }
+
+        .resource-progress {
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .resource-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .resource-fill.high {
+            background: var(--danger);
+        }
+
+        .bot-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Upload Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: var(--text-primary);
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+        }
+
+        .file-upload.drag-over {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .uploaded-files {
+            margin-top: 1rem;
+        }
+
+        .uploaded-file {
+            background: var(--bg-tertiary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Admin Dashboard */
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .users-table, .bots-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .users-table th, .users-table td,
+        .bots-table th, .bots-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .users-table th, .bots-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .users-table tr:hover, .bots-table tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .user-badge, .bot-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .user-badge.admin {
+            background: rgba(147, 51, 234, 0.2);
+            color: #a78bfa;
+        }
+
+        .user-badge.user {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+        }
+
+        .user-badge.suspended {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .server-health {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .health-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .health-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .health-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .logs-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        .log-entry.info {
+            border-left-color: var(--accent);
+        }
+
+        .log-entry.success {
+            border-left-color: var(--success);
+        }
+
+        .log-entry.error {
+            border-left-color: var(--danger);
+        }
+
+        .log-entry.warning {
+            border-left-color: var(--warning);
+        }
+
+        .log-time {
+            color: var(--text-secondary);
+            margin-right: 1rem;
+        }
+
+        /* Settings */
+        .settings-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .settings-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .settings-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: start;
+                gap: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .users-table, .bots-table {
+                font-size: 0.85rem;
+            }
+
+            .users-table th, .users-table td,
+            .bots-table th, .bots-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--accent);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🤖 BotHost</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('landing')">Home</a>
+                <a href="#" onclick="showPage('pricing')">Pricing</a>
+                <a href="#" onclick="showPage('docs')">Docs</a>
+            </div>
+            <div class="user-info" id="userInfo"></div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div class="page active" id="landingPage">
+        <div class="hero">
+            <h1>Deploy Bots in Seconds</h1>
+            <p>The fastest way to deploy and manage your bots. Simple, powerful, and built for developers.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showPage('login')">Get Started</button>
+                <button class="btn btn-secondary" onclick="showPage('docs')">View Docs</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="features">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Deployment</h3>
+                    <p>Upload your bot and deploy in seconds. No complex configuration needed.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3>Resource Monitoring</h3>
+                    <p>Track CPU, RAM, storage, and bandwidth usage in real-time.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Your bots run in isolated containers with enterprise-grade security.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎛️</div>
+                    <h3>Easy Management</h3>
+                    <p>Start, stop, restart, or delete your bots with a single click.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="page" id="loginPage">
+        <div class="auth-container">
+            <h2 style="margin-bottom: 1.5rem;">Sign In</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                <p style="margin-top: 1rem; text-align: center; color: var(--text-secondary);">
+                    Don't have an account? <a href="#" onclick="showPage('signup')" style="color: var(--accent);">Sign Up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div class="page" id="signupPage">
+        <div class="auth-container">
+            <h2 style="margin-bottom: 1.5rem;">Create Account</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                <p style="margin-top: 1rem; text-align: center; color: var(--text-secondary);">
+                    Already have an account? <a href="#" onclick="showPage('login')" style="color: var(--accent);">Sign In</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="page" id="dashboardPage">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Bots</h1>
+                <button class="btn btn-primary" onclick="openUploadModal()">
+                    + Deploy New Bot
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Bots</div>
+                    <div class="stat-value" id="totalBots">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Running</div>
+                    <div class="stat-value success" id="runningBots">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Requests</div>
+                    <div class="stat-value" id="totalRequests">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Bandwidth Used</div>
+                    <div class="stat-value warning" id="bandwidthUsed">0 GB</div>
+                </div>
+            </div>
+
+            <div class="bots-grid" id="botsGrid">
+                <!-- Bots will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="page" id="adminPage">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="showAdminSection('users')">Users</button>
+                <button class="admin-tab" onclick="showAdminSection('allBots')">All Bots</button>
+                <button class="admin-tab" onclick="showAdminSection('health')">Server Health</button>
+                <button class="admin-tab" onclick="showAdminSection('logs')">System Logs</button>
+                <button class="admin-tab" onclick="showAdminSection('settings')">Settings</button>
+            </div>
+
+            <!-- Users Section -->
+            <div class="admin-section active" id="adminUsers">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Bots</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- All Bots Section -->
+            <div class="admin-section" id="adminAllBots">
+                <table class="bots-table">
+                    <thead>
+                        <tr>
+                            <th>Bot Name</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>CPU</th>
+                            <th>RAM</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allBotsTableBody">
+                        <!-- All bots will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Server Health Section -->
+            <div class="admin-section" id="adminHealth">
+                <div class="server-health" id="serverHealth">
+                    <!-- Server health metrics will be rendered here -->
+                </div>
+            </div>
+
+            <!-- System Logs Section -->
+            <div class="admin-section" id="adminLogs">
+                <div class="logs-container" id="systemLogs">
+                    <!-- Logs will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="admin-section" id="adminSettings">
+                <div class="settings-grid">
+                    <div class="settings-section">
+                        <h2>Default Resource Limits</h2>
+                        <form onsubmit="saveResourceLimits(event)">
+                            <div class="form-group">
+                                <label>CPU Limit (%)</label>
+                                <input type="number" id="cpuLimit" value="50" min="1" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label>RAM Limit (MB)</label>
+                                <input type="number" id="ramLimit" value="512" min="128" max="4096" step="128">
+                            </div>
+                            <div class="form-group">
+                                <label>Storage Limit (GB)</label>
+                                <input type="number" id="storageLimit" value="1" min="0.5" max="10" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Bandwidth Limit (GB/month)</label>
+                                <input type="number" id="bandwidthLimit" value="10" min="1" max="100">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Limits</button>
+                        </form>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Platform Settings</h2>
+                        <form onsubmit="savePlatformSettings(event)">
+                            <div class="form-group">
+                                <label>Max Bots Per User</label>
+                                <input type="number" id="maxBotsPerUser" value="5" min="1" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label>Allow Signups</label>
+                                <select id="allowSignups">
+                                    <option value="true">Yes</option>
+                                    <option value="false">No</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Maintenance Mode</label>
+                                <select id="maintenanceMode">
+                                    <option value="false">Disabled</option>
+                                    <option value="true">Enabled</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Deploy New Bot</h2>
+                <button class="close-modal" onclick="closeUploadModal()">×</button>
+            </div>
+            <form onsubmit="handleBotUpload(event)">
+                <div class="form-group">
+                    <label>Bot Name</label>
+                    <input type="text" id="botName" required placeholder="my-awesome-bot">
+                </div>
+                <div class="form-group">
+                    <label>Bot Type</label>
+                    <select id="botType" required>
+                        <option value="">Select bot type...</option>
+                        <option value="discord">Discord Bot</option>
+                        <option value="telegram">Telegram Bot</option>
+                        <option value="slack">Slack Bot</option>
+                        <option value="twitter">Twitter Bot</option>
+                        <option value="custom">Custom Bot</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Environment</label>
+                    <select id="botEnvironment">
+                        <option value="node">Node.js</option>
+                        <option value="python">Python</option>
+                        <option value="go">Go</option>
+                        <option value="ruby">Ruby</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Upload Files</label>
+                    <div class="file-upload" id="fileUpload">
+                        <div class="file-upload-icon">📁</div>
+                        <p>Drag and drop files here or click to browse</p>
+                        <input type="file" id="fileInput" multiple style="display: none;">
+                    </div>
+                    <div class="uploaded-files" id="uploadedFiles"></div>
+                </div>
+                <div class="form-group">
+                    <label>Environment Variables (Optional)</label>
+                    <textarea id="envVars" rows="4" placeholder="TOKEN=your_token_here&#10;API_KEY=your_api_key"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Deploy Bot</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const state = {
+            currentUser: null,
+            bots: [],
+            users: [],
+            logs: [],
+            uploadedFiles: []
+        };
+
+        // Initialize demo data
+        function initDemoData() {
+            // Create demo users
+            state.users = [
+                {
+                    id: 'admin1',
+                    name: 'Admin User',
+                    email: 'admin@bothost.com',
+                    role: 'admin',
+                    status: 'active',
+                    bots: 0
+                },
+                {
+                    id: 'user1',
+                    name: 'John Doe',
+                    email: 'john@example.com',
+                    role: 'user',
+                    status: 'active',
+                    bots: 3
+                },
+                {
+                    id: 'user2',
+                    name: 'Jane Smith',
+                    email: 'jane@example.com',
+                    role: 'user',
+                    status: 'active',
+                    bots: 2
+                },
+                {
+                    id: 'user3',
+                    name: 'Bob Wilson',
+                    email: 'bob@example.com',
+                    role: 'user',
+                    status: 'suspended',
+                    bots: 0
+                }
+            ];
+
+            // Add system logs
+            addSystemLog('System started', 'success');
+            addSystemLog('Database connected', 'success');
+            addSystemLog('Server health check passed', 'info');
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName + 'Page').classList.add('active');
+            
+            if (pageName === 'dashboard') {
+                renderBots();
+                updateStats();
+            } else if (pageName === 'admin') {
+                renderAdminDashboard();
+            }
+        }
+
+        // Auth Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Demo login
+            if (email === 'admin@bothost.com' && password === 'admin') {
+                state.currentUser = state.users[0];
+                showToast('Login successful!', 'success');
+                updateNavigation();
+                showPage('admin');
+            } else {
+                const user = state.users.find(u => u.email === email);
+                if (user) {
+                    state.currentUser = user;
+                    showToast('Login successful!', 'success');
+                    updateNavigation();
+                    showPage('dashboard');
+                } else {
+                    showToast('Invalid credentials', 'error');
+                }
+            }
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            const newUser = {
+                id: 'user' + Date.now(),
+                name,
+                email,
+                role: 'user',
+                status: 'active',
+                bots: 0
+            };
+
+            state.users.push(newUser);
+            state.currentUser = newUser;
+            showToast('Account created successfully!', 'success');
+            updateNavigation();
+            showPage('dashboard');
+        }
+
+        function logout() {
+            state.currentUser = null;
+            state.bots = [];
+            updateNavigation();
+            showPage('landing');
+            showToast('Logged out successfully', 'info');
+        }
+
+        function updateNavigation() {
+            const userInfo = document.getElementById('userInfo');
+            
+            if (state.currentUser) {
+                const initial = state.currentUser.name.charAt(0).toUpperCase();
+                userInfo.innerHTML = `
+                    <div class="user-avatar">${initial}</div>
+                    <span>${state.currentUser.name}</span>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+                `;
+                
+                const navLinks = document.getElementById('navLinks');
+                if (state.currentUser.role === 'admin') {
+                    navLinks.innerHTML = `
+                        <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+                        <a href="#" onclick="showPage('admin')">Admin</a>
+                    `;
+                } else {
+                    navLinks.innerHTML = `
+                        <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+                    `;
+                }
+            } else {
+                userInfo.innerHTML = `
+                    <button class="btn btn-secondary btn-small" onclick="showPage('login')">Sign In</button>
+                    <button class="btn btn-primary btn-small" onclick="showPage('signup')">Sign Up</button>
+                `;
+            }
+        }
+
+        // Bot Management
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            document.getElementById('botName').value = '';
+            document.getElementById('botType').value = '';
+            document.getElementById('envVars').value = '';
+            state.uploadedFiles = [];
+            renderUploadedFiles();
+        }
+
+        // File upload handling
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+
+        fileUpload.addEventListener('click', () => fileInput.click());
+
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('drag-over');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('drag-over');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                state.uploadedFiles.push(file);
+            });
+            renderUploadedFiles();
+        }
+
+        function renderUploadedFiles() {
+            const container = document.getElementById('uploadedFiles');
+            if (state.uploadedFiles.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = state.uploadedFiles.map((file, index) => `
+                <div class="uploaded-file">
+                    <span>📄 ${file.name} (${formatFileSize(file.size)})</span>
+                    <button class="btn btn-danger btn-small" onclick="removeFile(${index})" type="button">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removeFile(index) {
+            state.uploadedFiles.splice(index, 1);
+            renderUploadedFiles();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function handleBotUpload(e) {
+            e.preventDefault();
+            
+            const bot = {
+                id: 'bot' + Date.now(),
+                name: document.getElementById('botName').value,
+                type: document.getElementById('botType').value,
+                environment: document.getElementById('botEnvironment').value,
+                status: 'running',
+                userId: state.currentUser.id,
+                createdAt: new Date(),
+                resources: {
+                    cpu: Math.random() * 50,
+                    ram: Math.random() * 512,
+                    storage: Math.random() * 1024,
+                    bandwidth: Math.random() * 10
+                },
+                limits: {
+                    cpu: 50,
+                    ram: 512,
+                    storage: 1024,
+                    bandwidth: 10
+                },
+                requests: Math.floor(Math.random() * 10000),
+                uptime: Math.floor(Math.random() * 86400)
+            };
+
+            state.bots.push(bot);
+            
+            // Update user bot count
+            const user = state.users.find(u => u.id === state.currentUser.id);
+            if (user) user.bots++;
+
+            closeUploadModal();
+            showToast(`Bot "${bot.name}" deployed successfully!`, 'success');
+            addSystemLog(`Bot ${bot.name} deployed by ${state.currentUser.name}`, 'success');
+            renderBots();
+            updateStats();
+        }
+
+        function renderBots() {
+            const userBots = state.bots.filter(bot => bot.userId === state.currentUser.id);
+            const grid = document.getElementById('botsGrid');
+
+            if (userBots.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🤖</div>
+                        <h3>No bots deployed yet</h3>
+                        <p style="margin: 1rem 0;">Deploy your first bot to get started!</p>
+                        <button class="btn btn-primary" onclick="openUploadModal()">Deploy Bot</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = userBots.map(bot => `
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-info">
+                            <h3>${bot.name}</h3>
+                            <div class="bot-meta">
+                                ${getBotTypeIcon(bot.type)} ${bot.type} • ${bot.environment}
+                            </div>
+                        </div>
+                        <div class="bot-status ${bot.status}">${bot.status}</div>
+                    </div>
+                    
+                    <div class="bot-meta">
+                        🕐 Uptime: ${formatUptime(bot.uptime)} • 📊 ${bot.requests.toLocaleString()} requests
+                    </div>
+
+                    <div class="resource-bars">
+                        <div class="resource-bar">
+                            <div class="resource-label">
+                                <span>CPU</span>
+                                <span>${bot.resources.cpu.toFixed(1)}% / ${bot.limits.cpu}%</span>
+                            </div>
+                            <div class="resource-progress">
+                                <div class="resource-fill ${bot.resources.cpu > 80 ? 'high' : ''}" 
+                                     style="width: ${(bot.resources.cpu / bot.limits.cpu) * 100}%"></div>
+                            </div>
+                        </div>
+                        <div class="resource-bar">
+                            <div class="resource-label">
+                                <span>RAM</span>
+                                <span>${bot.resources.ram.toFixed(0)} MB / ${bot.limits.ram} MB</span>
+                            </div>
+                            <div class="resource-progress">
+                                <div class="resource-fill ${bot.resources.ram > bot.limits.ram * 0.8 ? 'high' : ''}" 
+                                     style="width: ${(bot.resources.ram / bot.limits.ram) * 100}%"></div>
+                            </div>
+                        </div>
+                        <div class="resource-bar">
+                            <div class="resource-label">
+                                <span>Storage</span>
+                                <span>${(bot.resources.storage / 1024).toFixed(2)} GB / ${(bot.limits.storage / 1024).toFixed(1)} GB</span>
+                            </div>
+                            <div class="resource-progress">
+                                <div class="resource-fill" 
+                                     style="width: ${(bot.resources.storage / bot.limits.storage) * 100}%"></div>
+                            </div>
+                        </div>
+                        <div class="resource-bar">
+                            <div class="resource-label">
+                                <span>Bandwidth</span>
+                                <span>${bot.resources.bandwidth.toFixed(2)} GB / ${bot.limits.bandwidth} GB</span>
+                            </div>
+                            <div class="resource-progress">
+                                <div class="resource-fill" 
+                                     style="width: ${(bot.resources.bandwidth / bot.limits.bandwidth) * 100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bot-actions">
+                        ${bot.status === 'running' 
+                            ? `<button class="btn btn-secondary btn-small" onclick="stopBot('${bot.id}')">⏸️ Stop</button>`
+                            : `<button class="btn btn-success btn-small" onclick="startBot('${bot.id}')">▶️ Start</button>`
+                        }
+                        <button class="btn btn-secondary btn-small" onclick="restartBot('${bot.id}')">🔄 Restart</button>
+                        <button class="btn btn-secondary btn-small" onclick="viewLogs('${bot.id}')">📋 Logs</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteBot('${bot.id}')">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getBotTypeIcon(type) {
+            const icons = {
+                discord: '💬',
+                telegram: '✈️',
+                slack: '💼',
+                twitter: '🐦',
+                custom: '🤖'
+            };
+            return icons[type] || '🤖';
+        }
+
+        function formatUptime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            if (hours > 0) return `${hours}h ${minutes}m`;
+            return `${minutes}m`;
+        }
+
+        function stopBot(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot) {
+                bot.status = 'stopped';
+                showToast(`Bot "${bot.name}" stopped`, 'info');
+                addSystemLog(`Bot ${bot.name} stopped by ${state.currentUser.name}`, 'info');
+                renderBots();
+                updateStats();
+            }
+        }
+
+        function startBot(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot) {
+                bot.status = 'running';
+                showToast(`Bot "${bot.name}" started`, 'success');
+                addSystemLog(`Bot ${bot.name} started by ${state.currentUser.name}`, 'success');
+                renderBots();
+                updateStats();
+            }
+        }
+
+        function restartBot(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot) {
+                bot.status = 'stopped';
+                renderBots();
+                setTimeout(() => {
+                    bot.status = 'running';
+                    bot.uptime = 0;
+                    showToast(`Bot "${bot.name}" restarted`, 'success');
+                    addSystemLog(`Bot ${bot.name} restarted by ${state.currentUser.name}`, 'info');
+                    renderBots();
+                    updateStats();
+                }, 1000);
+            }
+        }
+
+        function deleteBot(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot && confirm(`Are you sure you want to delete "${bot.name}"?`)) {
+                state.bots = state.bots.filter(b => b.id !== botId);
+                const user = state.users.find(u => u.id === state.currentUser.id);
+                if (user) user.bots--;
+                showToast(`Bot "${bot.name}" deleted`, 'info');
+                addSystemLog(`Bot ${bot.name} deleted by ${state.currentUser.name}`, 'warning');
+                renderBots();
+                updateStats();
+            }
+        }
+
+        function viewLogs(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot) {
+                showToast(`Viewing logs for "${bot.name}"`, 'info');
+                // In a real app, this would show actual logs
+            }
+        }
+
+        function updateStats() {
+            const userBots = state.bots.filter(bot => bot.userId === state.currentUser.id);
+            const runningBots = userBots.filter(bot => bot.status === 'running');
+            const totalRequests = userBots.reduce((sum, bot) => sum + bot.requests, 0);
+            const totalBandwidth = userBots.reduce((sum, bot) => sum + bot.resources.bandwidth, 0);
+
+            document.getElementById('totalBots').textContent = userBots.length;
+            document.getElementById('runningBots').textContent = runningBots.length;
+            document.getElementById('totalRequests').textContent = totalRequests.toLocaleString();
+            document.getElementById('bandwidthUsed').textContent = totalBandwidth.toFixed(2) + ' GB';
+        }
+
+        // Admin Functions
+        function showAdminSection(section) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            event.target.classList.add('active');
+            document.getElementById('admin' + section.charAt(0).toUpperCase() + section.slice(1)).classList.add('active');
+
+            if (section === 'users') renderUsersTable();
+            if (section === 'allBots') renderAllBotsTable();
+            if (section === 'health') renderServerHealth();
+            if (section === 'logs') renderSystemLogs();
+        }
+
+        function renderAdminDashboard() {
+            renderUsersTable();
+            renderAllBotsTable();
+            renderServerHealth();
+            renderSystemLogs();
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = state.users.map(user => `
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="user-avatar" style="width: 24px; height: 24px; font-size: 0.8rem;">
+                                ${user.name.charAt(0).toUpperCase()}
+                            </div>
+                            ${user.name}
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>${user.bots}</td>
+                    <td><span class="user-badge ${user.role}">${user.role}</span></td>
+                    <td><span class="user-badge ${user.status}">${user.status}</span></td>
+                    <td>
+                        ${user.status === 'active' 
+                            ? `<button class="btn btn-danger btn-small" onclick="suspendUser('${user.id}')">Suspend</button>`
+                            : `<button class="btn btn-success btn-small" onclick="activateUser('${user.id}')">Activate</button>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAllBotsTable() {
+            const tbody = document.getElementById('allBotsTableBody');
+            tbody.innerHTML = state.bots.map(bot => {
+                const owner = state.users.find(u => u.id === bot.userId);
+                return `
+                    <tr>
+                        <td>${bot.name}</td>
+                        <td>${owner ? owner.name : 'Unknown'}</td>
+                        <td><span class="bot-status ${bot.status}">${bot.status}</span></td>
+                        <td>${bot.resources.cpu.toFixed(1)}%</td>
+                        <td>${bot.resources.ram.toFixed(0)} MB</td>
+                        <td>
+                            ${bot.status === 'running' 
+                                ? `<button class="btn btn-secondary btn-small" onclick="adminStopBot('${bot.id}')">Stop</button>`
+                                : `<button class="btn btn-success btn-small" onclick="adminStartBot('${bot.id}')">Start</button>`
+                            }
+                            <button class="btn btn-danger btn-small" onclick="adminDeleteBot('${bot.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderServerHealth() {
+            const healthData = [
+                { name: 'CPU Usage', value: 45, max: 100, unit: '%' },
+                { name: 'Memory Usage', value: 62, max: 100, unit: '%' },
+                { name: 'Disk Usage', value: 38, max: 100, unit: '%' },
+                { name: 'Network I/O', value: 28, max: 100, unit: '%' },
+                { name: 'Active Connections', value: state.bots.filter(b => b.status === 'running').length, max: 100, unit: '' },
+                { name: 'Database Load', value: 23, max: 100, unit: '%' }
+            ];
+
+            const container = document.getElementById('serverHealth');
+            container.innerHTML = healthData.map(metric => `
+                <div class="health-card">
+                    <div class="health-header">
+                        <h3>${metric.name}</h3>
+                    </div>
+                    <div class="health-percentage" style="color: ${metric.value > 80 ? 'var(--danger)' : metric.value > 60 ? 'var(--warning)' : 'var(--success)'}">
+                        ${metric.value}${metric.unit}
+                    </div>
+                    <div class="resource-progress">
+                        <div class="resource-fill ${metric.value > 80 ? 'high' : ''}" style="width: ${metric.value}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSystemLogs() {
+            const container = document.getElementById('systemLogs');
+            container.innerHTML = state.logs.slice().reverse().map(log => `
+                <div class="log-entry ${log.type}">
+                    <span class="log-time">${log.time}</span>
+                    <span>${log.message}</span>
+                </div>
+            `).join('');
+        }
+
+        function addSystemLog(message, type = 'info') {
+            const log = {
+                time: new Date().toLocaleTimeString(),
+                message,
+                type
+            };
+            state.logs.push(log);
+            if (state.logs.length > 100) state.logs.shift();
+        }
+
+        function suspendUser(userId) {
+            const user = state.users.find(u => u.id === userId);
+            if (user && confirm(`Suspend user ${user.name}?`)) {
+                user.status = 'suspended';
+                addSystemLog(`User ${user.name} suspended by admin`, 'warning');
+                renderUsersTable();
+                showToast(`User ${user.name} suspended`, 'warning');
+            }
+        }
+
+        function activateUser(userId) {
+            const user = state.users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'active';
+                addSystemLog(`User ${user.name} activated by admin`, 'success');
+                renderUsersTable();
+                showToast(`User ${user.name} activated`, 'success');
+            }
+        }
+
+        function adminStopBot(botId) {
+            stopBot(botId);
+            renderAllBotsTable();
+        }
+
+        function adminStartBot(botId) {
+            startBot(botId);
+            renderAllBotsTable();
+        }
+
+        function adminDeleteBot(botId) {
+            const bot = state.bots.find(b => b.id === botId);
+            if (bot && confirm(`Delete bot ${bot.name}?`)) {
+                state.bots = state.bots.filter(b => b.id !== botId);
+                const user = state.users.find(u => u.id === bot.userId);
+                if (user) user.bots--;
+                addSystemLog(`Bot ${bot.name} deleted by admin`, 'warning');
+                renderAllBotsTable();
+                showToast(`Bot ${bot.name} deleted`, 'info');
+            }
+        }
+
+        function saveResourceLimits(e) {
+            e.preventDefault();
+            showToast('Resource limits updated', 'success');
+            addSystemLog('Default resource limits updated by admin', 'info');
+        }
+
+        function savePlatformSettings(e) {
+            e.preventDefault();
+            showToast('Platform settings saved', 'success');
+            addSystemLog('Platform settings updated by admin', 'info');
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Simulate resource updates
+        function simulateResourceUpdates() {
+            state.bots.forEach(bot => {
+                if (bot.status === 'running') {
+                    bot.resources.cpu = Math.min(bot.limits.cpu, Math.max(0, bot.resources.cpu + (Math.random() - 0.5) * 10));
+                    bot.resources.ram = Math.min(bot.limits.ram, Math.max(0, bot.resources.ram + (Math.random() - 0.5) * 50));
+                    bot.uptime += 5;
+                    bot.requests += Math.floor(Math.random() * 10);
+                }
+            });
+
+            if (state.currentUser && document.getElementById('dashboardPage').classList.contains('active')) {
+                renderBots();
+                updateStats();
+            }
+
+            if (state.currentUser && state.currentUser.role === 'admin' && document.getElementById('adminPage').classList.contains('active')) {
+                if (document.getElementById('adminHealth').classList.contains('active')) {
+                    renderServerHealth();
+                }
+            }
+        }
+
+        // Initialize
+        initDemoData();
+        updateNavigation();
+        setInterval(simulateResourceUpdates, 5000);
+    </script>
+</body>
+</html>
